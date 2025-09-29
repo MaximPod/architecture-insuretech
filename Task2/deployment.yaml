@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: architectureinshuretech-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: architectureinshuretech-app
+  template:
+    metadata:
+      labels:
+        app: architectureinshuretech-app
+    spec:
+      containers:
+      - name: app-container
+        image: architectureinshuretech:latest
+        resources:
+          limits:
+            memory: "30Mi"
+        ports:
+        - containerPort: 8080
