@@ -1,0 +1,38 @@
+#  полная информация о клиенте
+query {
+  client(id: "123") {
+    id
+    name
+    age
+    documents {
+      id
+      type
+      number
+    }
+    relatives {
+      id
+      relationType
+      name
+    }
+  }
+}
+
+#  только базовые данные
+query {
+  client(id: "123") {
+    id
+    name
+    age
+  }
+}
+
+#  документы клиента
+query {
+  client(id: "123") {
+    documents {
+      type
+      number
+      issueDate
+    }
+  }
+}
